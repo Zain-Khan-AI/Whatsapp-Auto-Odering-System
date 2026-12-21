@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Auto Ordering System</title>
+<title>WhatsApp Auto Ordering System — Live AI Demo</title>
 <style>
-  * {
+  *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -33,50 +33,297 @@
     min-height: 100vh;
     width: 100%;
     background:
-      radial-gradient(circle at 20% 15%, rgba(37, 211, 102, 0.12), transparent 40%),
-      radial-gradient(circle at 80% 85%, rgba(0, 128, 105, 0.16), transparent 45%),
+      radial-gradient(circle at 15% 20%, rgba(37, 211, 102, 0.14), transparent 42%),
+      radial-gradient(circle at 85% 80%, rgba(0, 128, 105, 0.18), transparent 45%),
       var(--bg-canvas);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    padding: 24px 20px;
+    color: #f8fafc;
+    gap: 20px;
+  }
+
+  .showcase-wrapper {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    margin: auto;
+  }
+
+  .info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-right: 12px;
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    color: #4ade80;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-mint);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+
+  .info-panel h1 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.18;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+
+  .info-panel h1 span {
+    color: var(--accent-mint);
+  }
+
+  .info-desc {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    max-width: 540px;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 16px;
-    color: var(--text-main);
+    margin-top: 4px;
+  }
+
+  .btn-primary-demo {
+    background: var(--accent-mint);
+    color: #052e16;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-primary-demo:hover {
+    background: #34e074;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary-demo {
+    background: rgba(255, 255, 255, 0.07);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 13px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .btn-secondary-demo:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .sample-prompts {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-top: 6px;
+  }
+
+  .sample-prompts-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .prompt-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .prompt-btn {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e2e8f0;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+  }
+
+  .prompt-btn:hover {
+    background: rgba(37, 211, 102, 0.16);
+    border-color: var(--accent-mint);
+    color: #ffffff;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .feature-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .feature-item strong {
+    display: block;
+    font-size: 13px;
+    color: #ffffff;
+    margin-bottom: 3px;
+  }
+
+  .feature-item span {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.4;
+    display: block;
   }
 
   .stage {
     position: relative;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    gap: 12px;
     width: 100%;
   }
 
   .phone {
     width: 100%;
-    max-width: 430px;
-    height: min(820px, calc(100vh - 80px));
+    max-width: 420px;
+    height: min(760px, calc(100vh - 90px));
     min-height: 560px;
     background: var(--chat-bg);
-    border-radius: 24px;
+    border-radius: 28px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    border: 6px solid #1e293b;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.1);
   }
 
-  /* Header */
+  .demo-lock-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 18, 24, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 28px;
+    color: #ffffff;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .demo-lock-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .lock-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--accent-mint));
+    color: #052e16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.3);
+  }
+
+  .demo-lock-overlay h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .demo-lock-overlay p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    max-width: 280px;
+  }
+
+  .btn-unlock {
+    background: var(--accent-mint);
+    color: #052e16;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .btn-unlock:hover {
+    transform: scale(1.04);
+  }
+
   .header {
     background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));
     color: #fff;
-    padding: 12px 14px;
+    padding: 12px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     z-index: 10;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
   }
@@ -84,24 +331,23 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
 
   .avatar {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
     flex-shrink: 0;
-    border-radius: 14px;
+    border-radius: 12px;
     background: #ffffff;
     color: var(--brand-dark);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 13px;
     letter-spacing: 0.4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   }
 
   .brand-info {
@@ -109,11 +355,11 @@
   }
 
   .brand-info h3 {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -130,7 +376,7 @@
   }
 
   .brand-info span {
-    font-size: 11px;
+    font-size: 10.5px;
     color: #d9fdd3;
     display: block;
     white-space: nowrap;
@@ -141,7 +387,7 @@
 
   .header-btns {
     display: flex;
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
@@ -149,21 +395,17 @@
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
-    padding: 6px 9px;
-    border-radius: 10px;
+    padding: 5px 7px;
+    border-radius: 8px;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     white-space: nowrap;
-    transition: transform 0.12s ease, background 0.15s ease;
+    transition: background 0.15s ease;
   }
 
   .btn-top:hover {
     background: rgba(255, 255, 255, 0.25);
-  }
-
-  .btn-top:active {
-    transform: scale(0.97);
   }
 
   .btn-orders {
@@ -177,7 +419,6 @@
     background: #34e074;
   }
 
-  /* Chat Area */
   .chat-box {
     flex: 1;
     padding: 14px 12px;
@@ -258,7 +499,6 @@
     display: block;
   }
 
-  /* Quick Action Chips */
   .quick-bar {
     background: #f8fafc;
     padding: 8px 10px;
@@ -286,7 +526,6 @@
     border-color: var(--brand-primary);
   }
 
-  /* Composer */
   .input-area {
     background: var(--surface-muted);
     padding: 9px 10px 11px;
@@ -309,11 +548,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.15s ease;
-  }
-
-  .btn-pin:hover {
-    background: #f0fdf4;
   }
 
   .input-area input {
@@ -326,7 +560,6 @@
     font-size: 13.5px;
     background: #ffffff;
     color: var(--text-main);
-    transition: border-color 0.15s ease;
   }
 
   .input-area input:focus {
@@ -347,18 +580,8 @@
     align-items: center;
     justify-content: center;
     box-shadow: 0 3px 8px rgba(0, 128, 105, 0.28);
-    transition: background 0.15s ease, transform 0.12s ease;
   }
 
-  .btn-send:hover {
-    background: var(--brand-dark);
-  }
-
-  .btn-send:active {
-    transform: scale(0.95);
-  }
-
-  /* Kitchen POS Modal & How to Use Modal */
   .orders-modal,
   .guide-modal {
     position: absolute;
@@ -404,7 +627,6 @@
     border-top: 1px solid var(--border-subtle);
     border-right: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     font-size: 13px;
   }
 
@@ -445,9 +667,10 @@
     background: var(--surface-card);
     padding: 12px 14px;
     border-radius: 14px;
-    border: 1px solid var(--border-subtle);
     border-left: 4px solid var(--brand-primary);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .guide-step-num {
@@ -473,7 +696,6 @@
     line-height: 1.45;
   }
 
-  /* Full-Screen Image Lightbox Modal */
   .img-lightbox {
     position: fixed;
     inset: 0;
@@ -494,10 +716,7 @@
   .img-lightbox img {
     max-width: 92vw;
     max-height: 90vh;
-    width: auto;
-    height: auto;
     border-radius: 14px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     object-fit: contain;
   }
 
@@ -518,204 +737,237 @@
     justify-content: center;
   }
 
-  .lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.25);
-  }
-
-  /* Side Social Dock (Right side of phone) */
-  .side-dock {
-    position: fixed;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 20;
-  }
-
-  .side-dock a {
-    width: 44px;
-    height: 44px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(8px);
-    color: #e2e8f0;
+  .footer-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-  }
-
-  .side-dock a:hover {
-    background: var(--accent-mint);
-    color: #072614;
-    transform: translateX(-3px);
-  }
-
-  /* Credit Footer */
-  .credit-bar {
-    color: #cbd5e1;
+    gap: 14px;
+    color: #94a3b8;
     font-size: 12.5px;
-    font-weight: 500;
-    text-align: center;
   }
 
-  .credit-bar strong {
+  .footer-bar strong {
     color: #ffffff;
-    font-weight: 700;
   }
 
-  @media (max-width: 640px) {
-    body {
-      padding: 0;
-      gap: 0;
-      background: var(--chat-bg);
+  @media (max-width: 900px) {
+    .showcase-wrapper {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-top: 8px;
     }
-
+    .info-panel {
+      padding-right: 0;
+      text-align: center;
+      align-items: center;
+    }
+    .feature-grid,
+    .sample-prompts {
+      text-align: left;
+      width: 100%;
+      max-width: 520px;
+    }
+    .prompt-list {
+      justify-content: center;
+    }
     .phone {
-      max-width: 100%;
-      height: 100vh;
-      min-height: 100vh;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-    }
-
-    .side-dock,
-    .credit-bar {
-      display: none;
+      height: 680px;
     }
   }
 </style>
 </head>
 <body>
-  <div class="stage">
-    <div class="phone">
-      <div class="header">
-        <div class="brand">
-          <div class="avatar" id="brandAvatar">WA</div>
-          <div class="brand-info">
-            <h3><span id="brandTitle">WhatsApp Auto Ordering System</span> <span class="verified">✓</span></h3>
-            <span id="statusText">Online • Ready to Order</span>
-          </div>
-        </div>
-        <div class="header-btns">
-          <button type="button" class="btn-top" id="btnGuide">How to Use</button>
-          <button type="button" class="btn-top btn-orders" id="btnOrders">Kitchen (<span id="orderCount">0</span>)</button>
-          <button type="button" class="btn-top" id="btnReset">New Chat</button>
-        </div>
+  <main class="showcase-wrapper">
+    <section class="info-panel">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        Interactive Web Sandbox &bull; No WhatsApp Setup Needed
+      </div>
+      <h1>AI WhatsApp Restaurant <span>Ordering Assistant</span></h1>
+      <p class="info-desc">
+        An automated conversational ordering system built for restaurants. Customers can browse the menu,
+        place orders in English or Roman Urdu, share live GPS delivery pins, and track orders&mdash;while
+        orders sync directly to a live Kitchen POS dashboard.
+      </p>
+
+      <div class="cta-row">
+        <button type="button" class="btn-primary-demo" id="btnStartHero">&#9654; Start Live Demo</button>
+        <button type="button" class="btn-secondary-demo" id="btnOpenKitchenHero">&#128203; View Kitchen POS</button>
       </div>
 
-      <div class="chat-box" id="chatBox"></div>
-
-      <div class="quick-bar">
-        <button type="button" class="chip" data-msg="Menu bhejo">📋 Menu</button>
-        <button type="button" class="chip" data-msg="1 Mutton Sajji Full">🍖 Mutton Sajji</button>
-        <button type="button" class="chip" data-msg="Mera order status kya hai?">📦 Track Order</button>
-        <button type="button" class="chip" data-msg="Confirm my order">✅ Confirm Order</button>
-      </div>
-
-      <div class="input-area">
-        <button type="button" class="btn-pin" id="btnPin" title="Share Live GPS Pin">📍</button>
-        <input type="text" id="msgInput" placeholder="Type a message..." autocomplete="off">
-        <button type="button" class="btn-send" id="btnSend" title="Send">➤</button>
-      </div>
-
-      <div class="orders-modal" id="ordersModal">
-        <div class="modal-header">
-          <div>
-            <h3 style="font-size:15px;">Live Kitchen POS Dashboard 📋</h3>
-            <span style="font-size:11px;color:#d9fdd3;">SQLite Database • Real-time Status Control</span>
-          </div>
-          <button type="button" class="btn-top" id="btnCloseModal">✕ Close</button>
-        </div>
-        <div class="modal-body" id="ordersList"></div>
-      </div>
-
-      <div class="guide-modal" id="guideModal">
-        <div class="modal-header">
-          <div>
-            <h3 style="font-size:15px;">How to Use Guide</h3>
-            <span style="font-size:11px;color:#d9fdd3;">Step-by-step ordering flow</span>
-          </div>
-          <button type="button" class="btn-top" id="btnCloseGuide">✕ Close</button>
-        </div>
-        <div class="modal-body">
-          <div class="guide-step">
-            <span class="guide-step-num">Step 1</span>
-            <h4>Request the Menu</h4>
-            <p>Type <b>Menu bhejo</b> in the chat or click the <b>📋 Menu</b> button.</p>
-          </div>
-          <div class="guide-step">
-            <span class="guide-step-num">Step 2</span>
-            <h4>Select Item &amp; Quantity</h4>
-            <p>Enter the item name and quantity you want, for example <b>1 Mutton Sajji</b>.</p>
-          </div>
-          <div class="guide-step">
-            <span class="guide-step-num">Step 3</span>
-            <h4>Choose Half or Full</h4>
-            <p>For items available in both sizes, specify whether you want <b>Half</b> or <b>Full</b>.</p>
-          </div>
-          <div class="guide-step">
-            <span class="guide-step-num">Step 4</span>
-            <h4>Confirm Your Order</h4>
-            <p>After adding your items, type <b>Confirm my order</b> or click <b>✅ Confirm Order</b>.</p>
-          </div>
-          <div class="guide-step">
-            <span class="guide-step-num">Step 5</span>
-            <h4>Enter Name, 11-Digit Number &amp; Address</h4>
-            <p>Enter your name, your <b>11-digit number</b> (since the project is in testing, you can enter any 11-digit number), and your delivery address (or share <b>📍 Pin</b>) to confirm the order.</p>
-          </div>
+      <div class="sample-prompts">
+        <div class="sample-prompts-title">&#9889; Try Clicking a Sample Prompt</div>
+        <div class="prompt-list">
+          <button type="button" class="prompt-btn" data-prompt="Menu bhejo">&#128203; "Menu bhejo"</button>
+          <button type="button" class="prompt-btn" data-prompt="1 Mutton Sajji Full">&#127830; "1 Mutton Sajji Full"</button>
+          <button type="button" class="prompt-btn" data-prompt="Confirm my order">&#9989; "Confirm my order"</button>
+          <button type="button" class="prompt-btn" data-prompt="Track my order">&#128230; "Track my order"</button>
         </div>
       </div>
-    </div>
 
-    <div class="side-dock">
-      <!-- LinkedIn Icon -->
-      <a href="https://www.linkedin.com/in/m-zainkhan/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-        </svg>
-      </a>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>&#128483;&#65039; Bilingual NLP</strong>
+          <span>Understands natural Roman Urdu &amp; English food orders effortlessly.</span>
+        </div>
+        <div class="feature-item">
+          <strong>&#127859; Live Kitchen POS</strong>
+          <span>Click Kitchen on the phone header to update order status in real time.</span>
+        </div>
+      </div>
+    </section>
 
-      <!-- GitHub Icon -->
-      <a href="https://github.com/Zain-Khan-AI" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-        </svg>
-      </a>
-    </div>
+    <section class="stage">
+      <div class="phone">
+        <div class="demo-lock-overlay" id="demoOverlay">
+          <div class="lock-icon-box">WA</div>
+          <h3>Interactive Chatbot Preview</h3>
+          <p>Test the complete restaurant ordering flow directly inside this simulated WhatsApp interface.</p>
+          <button type="button" class="btn-unlock" id="btnUnlockPhone">Launch Chat Simulator &rarr;</button>
+        </div>
+
+        <header class="header">
+          <div class="brand">
+            <div class="avatar" id="brandAvatar">WA</div>
+            <div class="brand-info">
+              <h3 id="brandTitle">WhatsApp Auto Ordering System <span class="verified">&#10003;</span></h3>
+              <span id="statusText">Online &bull; Hyderabad, Pakistan</span>
+            </div>
+          </div>
+          <div class="header-btns">
+            <button type="button" class="btn-top" id="btnGuide">Guide</button>
+            <button type="button" class="btn-top" id="btnDocs">Docs</button>
+            <button type="button" class="btn-top btn-orders" id="btnOrders">Kitchen (<span id="orderCount">0</span>)</button>
+            <button type="button" class="btn-top" id="btnReset">New</button>
+          </div>
+        </header>
+
+        <div class="chat-box" id="chatBox" aria-live="polite"></div>
+
+        <div class="quick-bar">
+          <button type="button" class="chip" data-msg="Menu bhejo">&#128203; Menu</button>
+          <button type="button" class="chip" data-msg="1 Mutton Sajji Full">&#127830; Mutton Sajji</button>
+          <button type="button" class="chip" data-msg="Track my order">&#128230; Track Order</button>
+          <button type="button" class="chip" data-msg="Confirm my order">&#9989; Confirm Order</button>
+        </div>
+
+        <div class="input-area">
+          <button type="button" class="btn-pin" id="btnPin" title="Share GPS Location">&#128205;</button>
+          <input type="text" id="msgInput" placeholder="Type a message..." autocomplete="off">
+          <button type="button" class="btn-send" id="btnSend" title="Send">&#10148;</button>
+        </div>
+
+        <section class="orders-modal" id="ordersModal" aria-label="Kitchen POS Dashboard">
+          <div class="modal-header">
+            <div>
+              <h4>Live Kitchen POS Dashboard &#128203;</h4>
+              <small>SQLite Database &bull; Real-time Status Control</small>
+            </div>
+            <button type="button" class="btn-top" id="btnCloseModal">&#10005; Close</button>
+          </div>
+          <div class="modal-body" id="ordersList"></div>
+        </section>
+
+        <section class="guide-modal" id="guideModal" aria-label="How to Use Guide">
+          <div class="modal-header">
+            <div>
+              <h4>How to Use Guide</h4>
+              <small>Step-by-step ordering flow</small>
+            </div>
+            <button type="button" class="btn-top" id="btnCloseGuide">&#10005; Close</button>
+          </div>
+          <div class="modal-body">
+            <div class="guide-step">
+              <span class="guide-step-num">Step 1</span>
+              <h4>Request the Menu</h4>
+              <p>Type <code>Menu bhejo</code> in the chat or click the &#128203; Menu button.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Step 2</span>
+              <h4>Select Item &amp; Quantity</h4>
+              <p>Enter the item name and quantity you want, for example <code>1 Mutton Sajji</code>.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Step 3</span>
+              <h4>Choose Half or Full</h4>
+              <p>For items available in both sizes, specify whether you want Half or Full.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Step 4</span>
+              <h4>Confirm Your Order</h4>
+              <p>After adding your items, type <code>Confirm my order</code> or click &#9989; Confirm Order.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Step 5</span>
+              <h4>Enter Name, 11-Digit Number &amp; Address</h4>
+              <p>Enter your name, your 11-digit number (any 11 digits starting with 03 for testing), and your delivery address in Hyderabad (or share &#128205; Pin) to confirm.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="guide-modal" id="docsModal" aria-label="Project Documentation">
+          <div class="modal-header">
+            <div>
+              <h4>Documentation</h4>
+              <small>Web Sandbox &bull; Architecture &amp; Skills</small>
+            </div>
+            <button type="button" class="btn-top" id="btnCloseDocs">&#10005; Close</button>
+          </div>
+          <div class="modal-body">
+            <div class="guide-step">
+              <span class="guide-step-num">Overview</span>
+              <h4>Web Testing Sandbox (Not Connected to WhatsApp Yet)</h4>
+              <p>Built as a standalone web app for restaurant customers to test the complete ordering flow, bilingual chat, GPS delivery pins, and Kitchen POS before integrating the WhatsApp Business API.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Backend &amp; AI</span>
+              <h4>Python, FastAPI &amp; LLM Tool Calling</h4>
+              <p>REST API endpoints powered by FastAPI with strict Pydantic validation, SQLite3 CRUD storage, prompt grounding on the approved menu to reduce hallucinations, and real tool actions (cart updates &amp; order tracking).</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Flow</span>
+              <h4>Conversational State Machine</h4>
+              <p>Step-by-step deterministic checkout flow: <strong>Name &rarr; Phone &rarr; Delivery Address / GPS Pin</strong>.</p>
+            </div>
+            <div class="guide-step">
+              <span class="guide-step-num">Frontend</span>
+              <h4>HTML5, CSS3, Vanilla JS &amp; Geolocation</h4>
+              <p>Responsive WhatsApp-style simulator using Fetch API, live Kitchen POS status controls, menu image lightbox, and browser Geolocation API with Google Maps links.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Menu Image Preview">
+    <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Close image">&#10005;</button>
+    <img id="lightboxImg" src="" alt="Full size menu preview">
   </div>
 
-  <div class="credit-bar">
-    <span>Generated by <strong>Zain Khan</strong></span>
-  </div>
-
-  <div class="img-lightbox" id="imgLightbox">
-    <button type="button" class="lightbox-close" id="btnCloseLightbox" title="Close">✕</button>
-    <img id="lightboxImg" src="" alt="Menu Preview">
-  </div>
+  <footer class="footer-bar">
+    <span>Built by <strong>M. Zain Khan</strong></span>
+  </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      let brandName = "WhatsApp Auto Ordering System";
-      let brandArea = "Ready to Order";
-
-      let sessionId = localStorage.getItem("woa_session_id");
+      var brandName = "WhatsApp Auto Ordering System";
+      var brandArea = "Hyderabad, Pakistan";
+      var isDemoStarted = false;
+      var sessionId = localStorage.getItem("woa_session_id");
       if (!sessionId) {
         sessionId = "cust_" + Math.random().toString(36).substring(2, 10);
         localStorage.setItem("woa_session_id", sessionId);
       }
 
-      const chatBox = document.getElementById("chatBox");
-      const msgInput = document.getElementById("msgInput");
-      const statusText = document.getElementById("statusText");
-      const imgLightbox = document.getElementById("imgLightbox");
-      const lightboxImg = document.getElementById("lightboxImg");
-      const guideModal = document.getElementById("guideModal");
+      var chatBox = document.getElementById("chatBox");
+      var msgInput = document.getElementById("msgInput");
+      var statusText = document.getElementById("statusText");
+      var imgLightbox = document.getElementById("imgLightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var guideModal = document.getElementById("guideModal");
+      var docsModal = document.getElementById("docsModal");
+      var ordersModal = document.getElementById("ordersModal");
+      var demoOverlay = document.getElementById("demoOverlay");
 
       function getTime() {
         return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -730,119 +982,158 @@
       }
 
       function formatText(text) {
-        return escapeHtml(text)
-          .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
-          .replace(/\*(.*?)\*/g, "<b>$1</b>")
-          .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#008069;font-weight:600;">Open Map 📍</a>');
+        var html = escapeHtml(text);
+        html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+        html = html.replace(
+          /(https?:\/\/[^\s<)]+)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer">Open Map &#128205;</a>'
+        );
+        return html;
       }
 
-      function appendMessage(text, sender, imageUrl = null, isHtml = false) {
-        const div = document.createElement("div");
+      function appendMessage(text, sender, imageUrl, isHtml) {
+        var div = document.createElement("div");
         div.className = "msg " + sender;
-        const content = isHtml ? text : formatText(text);
-        const ticks = sender === "user" ? '<span class="ticks">✓✓</span>' : "";
-        div.innerHTML = content + '<div class="meta"><span>' + getTime() + '</span>' + ticks + '</div>';
+        var content = isHtml ? text : formatText(text);
+        var ticks = sender === "user" ? '<span class="ticks">&#10003;&#10003;</span>' : "";
+        div.innerHTML = content + '<div class="meta">' + getTime() + ticks + "</div>";
+
         if (imageUrl) {
-          const img = document.createElement("img");
-          const freshUrl = imageUrl + (imageUrl.includes("?") ? "&" : "?") + "v=" + Date.now();
+          var img = document.createElement("img");
+          var freshUrl = imageUrl + (imageUrl.indexOf("?") !== -1 ? "&" : "?") + "v=" + Date.now();
           img.src = freshUrl;
           img.alt = "Restaurant Menu";
           img.className = "menu-img";
-          img.onclick = function () {
+          img.addEventListener("click", function () {
             lightboxImg.src = freshUrl;
             imgLightbox.classList.add("open");
-          };
+          });
           div.insertBefore(img, div.querySelector(".meta"));
         }
+
         chatBox.appendChild(div);
         chatBox.scrollTop = chatBox.scrollHeight;
         return div;
       }
 
+      function startDemo(initialPrompt) {
+        if (!isDemoStarted) {
+          isDemoStarted = true;
+          demoOverlay.classList.add("hidden");
+          if (chatBox.children.length === 0) {
+            appendMessage(
+              "Assalam-o-Alaikum! Welcome to " +
+                escapeHtml(brandName) +
+                " &#128293;<br>Aap kya order karna chahein ge? (English &amp; Roman Urdu supported)",
+              "bot",
+              null,
+              true
+            );
+          }
+        }
+        if (initialPrompt) {
+          setTimeout(function () {
+            sendMessage(initialPrompt);
+          }, 200);
+        } else {
+          msgInput.focus();
+        }
+      }
+
       async function loadBrandConfig() {
         try {
-          const res = await fetch("/api/config");
+          var res = await fetch("/api/config");
           if (res.ok) {
-            const cfg = await res.json();
+            var cfg = await res.json();
             brandName = cfg.brand_name || brandName;
             brandArea = cfg.area || brandArea;
             document.title = brandName + " — " + (cfg.saas_name || "WhatsApp Auto Ordering System");
-            document.getElementById("brandTitle").innerText = brandName;
+            document.getElementById("brandTitle").innerHTML =
+              escapeHtml(brandName) + ' <span class="verified">&#10003;</span>';
             document.getElementById("brandAvatar").innerText = cfg.initials || "WA";
-            statusText.innerText = "Online • " + brandArea;
+            statusText.innerText = "Online \u2022 " + brandArea;
           }
         } catch (e) {}
       }
 
-      async function sendMessage(customText = null) {
-        const msg = customText !== null ? customText : msgInput.value.trim();
+      async function sendMessage(customText) {
+        if (!isDemoStarted) startDemo(null);
+        var msg = (customText !== undefined && customText !== null) ? customText : msgInput.value.trim();
         if (!msg) return;
-        appendMessage(msg, "user");
-        if (customText === null) msgInput.value = "";
+        appendMessage(msg, "user", null, false);
+        if (customText === undefined || customText === null) msgInput.value = "";
         statusText.innerText = "typing...";
-
         try {
-          const res = await fetch("/api/chat", {
+          var res = await fetch("/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ session_id: sessionId, message: msg })
           });
-          const data = await res.json();
-          statusText.innerText = "Online • " + brandArea;
-          appendMessage(data.reply, "bot", data.image_url);
+          var data = await res.json();
+          statusText.innerText = "Online \u2022 " + brandArea;
+          appendMessage(data.reply, "bot", data.image_url, false);
           if (data.order_placed) fetchOrders();
         } catch (e) {
-          statusText.innerText = "Online • " + brandArea;
-          appendMessage("Server connection error.", "bot");
+          statusText.innerText = "Online \u2022 " + brandArea;
+          appendMessage("Server connection error.", "bot", null, false);
         }
       }
 
       function sendLocationPin() {
+        if (!isDemoStarted) startDemo(null);
         if (!navigator.geolocation) {
-          appendMessage("Browser does not support GPS.", "bot");
+          appendMessage("Browser does not support GPS.", "bot", null, false);
           return;
         }
-        const bubble = appendMessage("📍 Tracking exact GPS location...", "user");
+        var bubble = appendMessage("&#128205; Tracking exact GPS location...", "user", null, true);
         statusText.innerText = "locating...";
 
         navigator.geolocation.getCurrentPosition(
           async function (pos) {
-            const lat = pos.coords.latitude.toFixed(6);
-            const lng = pos.coords.longitude.toFixed(6);
-            const mapUrl = "https://www.google.com/maps?q=" + lat + "," + lng;
-
-            let exactAddress = brandArea + " (" + lat + ", " + lng + ")";
+            var lat = pos.coords.latitude.toFixed(6);
+            var lng = pos.coords.longitude.toFixed(6);
+            var mapUrl = "https://www.google.com/maps?q=" + lat + "," + lng;
+            var exactAddress = brandArea + " (" + lat + ", " + lng + ")";
             try {
-              const geoRes = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng);
-              const geoData = await geoRes.json();
+              var geoRes = await fetch(
+                "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng
+              );
+              var geoData = await geoRes.json();
               if (geoData && geoData.display_name) {
                 exactAddress = geoData.display_name.split(",").slice(0, 3).join(",").trim();
               }
             } catch (err) {}
 
-            const pinMsg = "📍 " + exactAddress + " (" + mapUrl + ")";
+            var pinMsg = "\uD83D\uDCCD " + exactAddress + " (" + mapUrl + ")";
             bubble.innerHTML =
-              "📍 <b>Live Location Detected</b><br><span>" + escapeHtml(exactAddress) + "</span><br>" +
-              '<a href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" style="color:#008069;font-weight:600;">Open in Google Maps 🗺️</a>' +
-              '<div class="meta"><span>' + getTime() + '</span><span class="ticks">✓✓</span></div>';
+              "&#128205; Live Location Detected<br>" +
+              escapeHtml(exactAddress) +
+              '<br><a href="' +
+              escapeHtml(mapUrl) +
+              '" target="_blank" rel="noopener noreferrer">Open in Google Maps &#128506;</a>' +
+              '<div class="meta">' +
+              getTime() +
+              '<span class="ticks">&#10003;&#10003;</span></div>';
 
             try {
-              const res = await fetch("/api/chat", {
+              var res = await fetch("/api/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ session_id: sessionId, message: pinMsg })
               });
-              const data = await res.json();
-              statusText.innerText = "Online • " + brandArea;
-              appendMessage(data.reply, "bot", data.image_url);
+              var data = await res.json();
+              statusText.innerText = "Online \u2022 " + brandArea;
+              appendMessage(data.reply, "bot", data.image_url, false);
               if (data.order_placed) fetchOrders();
             } catch (e) {
-              statusText.innerText = "Online • " + brandArea;
+              statusText.innerText = "Online \u2022 " + brandArea;
             }
           },
           function () {
-            statusText.innerText = "Online • " + brandArea;
-            bubble.innerHTML = '❌ GPS Permission Denied. Please type address manually.<div class="meta"><span>' + getTime() + '</span></div>';
+            statusText.innerText = "Online \u2022 " + brandArea;
+            bubble.innerHTML =
+              '&#10060; GPS Permission Denied. Please type address manually.<div class="meta">' + getTime() + "</div>";
           },
           { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
         );
@@ -859,32 +1150,67 @@
 
       async function fetchOrders() {
         try {
-          const res = await fetch("/api/orders");
-          const orders = await res.json();
+          var res = await fetch("/api/orders");
+          var orders = await res.json();
           document.getElementById("orderCount").innerText = orders.length;
-          const list = document.getElementById("ordersList");
+          var list = document.getElementById("ordersList");
           if (!orders.length) {
-            list.innerHTML = '<p style="text-align:center;color:#54656f;margin-top:30px;">No orders in database yet.</p>';
+            list.innerHTML = '<div class="order-card"><p>No orders in database yet.</p></div>';
             return;
           }
-          const statuses = ["Confirmed 🔥", "Preparing 👨‍🍳", "Out for Delivery 🛵", "Delivered ✅"];
-          list.innerHTML = orders.map(function (o) {
-            return '<div class="order-card">' +
-              '<h4><span>' + escapeHtml(o.order_id) + ' • ' + escapeHtml(o.customer_name) + '</span>' +
-              '<select class="status-select" onchange="changeOrderStatus(\'' + escapeHtml(o.order_id) + '\', this.value)">' +
-              statuses.map(function (s) {
-                return '<option value="' + escapeHtml(s) + '"' + (o.status === s ? ' selected' : '') + '>' + escapeHtml(s) + '</option>';
-              }).join("") +
-              '</select></h4>' +
-              '<p><b>Phone:</b> ' + escapeHtml(o.customer_phone) + '</p>' +
-              '<p><b>Items:</b> ' + escapeHtml(o.items_ordered) + '</p>' +
-              '<p><b>Notes:</b> <span class="order-notes">' + escapeHtml(o.special_notes) + '</span></p>' +
-              '<p><b>Location:</b> ' + formatText(o.delivery_location) + '</p>' +
-              '<p><b>Total (COD):</b> Rs. ' + escapeHtml(o.total_bill_pkr) + ' • <small style="color:#54656f;">' + escapeHtml(o.created_at) + '</small></p>' +
-              '</div>';
-          }).join("");
+          var statuses = [
+            "Confirmed \uD83D\uDD25",
+            "Preparing \uD83D\uDC68\u200D\uD83C\uDF73",
+            "Out for Delivery \uD83D\uDEF5",
+            "Delivered \u2705"
+          ];
+          list.innerHTML = orders
+            .map(function (o) {
+              var optionsHtml = statuses
+                .map(function (s) {
+                  return (
+                    '<option value="' +
+                    escapeHtml(s) +
+                    '"' +
+                    (o.status === s ? " selected" : "") +
+                    ">" +
+                    escapeHtml(s) +
+                    "</option>"
+                  );
+                })
+                .join("");
+
+              return (
+                '<div class="order-card">' +
+                "<h4>" +
+                escapeHtml(o.order_id) +
+                " &bull; " +
+                escapeHtml(o.customer_name) +
+                '<select class="status-select" data-order-id="' +
+                escapeHtml(o.order_id) +
+                '">' +
+                optionsHtml +
+                "</select></h4>" +
+                "<p><strong>Phone:</strong> " + escapeHtml(o.customer_phone) + "</p>" +
+                "<p><strong>Items:</strong> " + escapeHtml(o.items_ordered) + "</p>" +
+                '<p class="order-notes">Notes: ' + escapeHtml(o.special_notes || "None") + "</p>" +
+                "<p><strong>Location:</strong> " + formatText(o.delivery_location || "") + "</p>" +
+                "<p><strong>Total (COD):</strong> Rs. " +
+                escapeHtml(o.total_bill_pkr) +
+                " &bull; " +
+                escapeHtml(o.created_at) +
+                "</p></div>"
+              );
+            })
+            .join("");
         } catch (e) {}
       }
+
+      document.getElementById("ordersList").addEventListener("change", function (e) {
+        var select = e.target.closest(".status-select");
+        if (!select) return;
+        window.changeOrderStatus(select.getAttribute("data-order-id"), select.value);
+      });
 
       async function resetChat() {
         try {
@@ -895,29 +1221,70 @@
           });
         } catch (e) {}
         chatBox.innerHTML = "";
+        isDemoStarted = true;
+        demoOverlay.classList.add("hidden");
         appendMessage(
-          "Assalam-o-Alaikum! Welcome to <b>" + escapeHtml(brandName) + "</b> 🔥\nAap kya order karna chahein ge? (English & Roman Urdu supported)",
+          "Assalam-o-Alaikum! Welcome to " +
+            escapeHtml(brandName) +
+            " &#128293;<br>Aap kya order karna chahein ge? (English &amp; Roman Urdu supported)",
           "bot",
           null,
           true
         );
       }
 
-      document.getElementById("btnSend").addEventListener("click", function () { sendMessage(); });
-      msgInput.addEventListener("keypress", function (e) { if (e.key === "Enter") sendMessage(); });
+      document.getElementById("btnUnlockPhone").addEventListener("click", function () {
+        startDemo(null);
+      });
+      document.getElementById("btnStartHero").addEventListener("click", function () {
+        startDemo(null);
+      });
+      document.getElementById("btnOpenKitchenHero").addEventListener("click", function () {
+        startDemo(null);
+        fetchOrders();
+        ordersModal.classList.add("open");
+      });
+
+      var promptBtns = document.querySelectorAll(".prompt-btn");
+      for (var i = 0; i < promptBtns.length; i++) {
+        promptBtns[i].addEventListener("click", function () {
+          startDemo(this.getAttribute("data-prompt"));
+        });
+      }
+
+      var chipBtns = document.querySelectorAll(".chip");
+      for (var j = 0; j < chipBtns.length; j++) {
+        chipBtns[j].addEventListener("click", function () {
+          sendMessage(this.getAttribute("data-msg"));
+        });
+      }
+
+      document.getElementById("btnSend").addEventListener("click", function () {
+        sendMessage(null);
+      });
+      msgInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMessage(null);
+      });
       document.getElementById("btnPin").addEventListener("click", sendLocationPin);
+      document.getElementById("btnReset").addEventListener("click", resetChat);
       document.getElementById("btnGuide").addEventListener("click", function () {
         guideModal.classList.add("open");
       });
       document.getElementById("btnCloseGuide").addEventListener("click", function () {
         guideModal.classList.remove("open");
       });
+      document.getElementById("btnDocs").addEventListener("click", function () {
+        docsModal.classList.add("open");
+      });
+      document.getElementById("btnCloseDocs").addEventListener("click", function () {
+        docsModal.classList.remove("open");
+      });
       document.getElementById("btnOrders").addEventListener("click", function () {
         fetchOrders();
-        document.getElementById("ordersModal").classList.add("open");
+        ordersModal.classList.add("open");
       });
       document.getElementById("btnCloseModal").addEventListener("click", function () {
-        document.getElementById("ordersModal").classList.remove("open");
+        ordersModal.classList.remove("open");
       });
       document.getElementById("btnCloseLightbox").addEventListener("click", function () {
         imgLightbox.classList.remove("open");
@@ -925,12 +1292,8 @@
       imgLightbox.addEventListener("click", function (e) {
         if (e.target === imgLightbox) imgLightbox.classList.remove("open");
       });
-      document.getElementById("btnReset").addEventListener("click", resetChat);
-      document.querySelectorAll(".chip").forEach(function (btn) {
-        btn.addEventListener("click", function () { sendMessage(btn.dataset.msg); });
-      });
 
-      loadBrandConfig().then(resetChat);
+      loadBrandConfig();
       fetchOrders();
     });
   </script>

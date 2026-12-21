@@ -1,7 +1,12 @@
 import os
+from groq import Groq
 
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    raise RuntimeError("GROQ_API_KEY environment variable is missing")
+
+client = Groq(api_key=GROQ_API_KEY)
 # --- API & SECURITY ---
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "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")
 MODEL_NAME = "openai/gpt-oss-120b"
 
 # --- WHITE-LABEL SAAS & RESTAURANT BRANDING ---
