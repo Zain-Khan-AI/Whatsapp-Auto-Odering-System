@@ -45,6 +45,43 @@
     gap: 20px;
   }
 
+  .brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+ }
+
+ .creator-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+ }
+
+ .creator-name {
+  font-weight: 600;
+  color: #e9edef;
+ }
+
+ .linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #38bdf8;
+  text-decoration: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  transition: background 0.15s ease, transform 0.15s ease;
+ }
+
+ .linkedin-link:hover {
+  background: rgba(56, 189, 248, 0.22);
+  transform: translateY(-1px);
+ }
+
   .showcase-wrapper {
     width: 100%;
     max-width: 1120px;
@@ -788,7 +825,21 @@
         place orders in English or Roman Urdu, share live GPS delivery pins, and track orders&mdash;while
         orders sync directly to a live Kitchen POS dashboard.
       </p>
-
+      <div class="creator-pill" title="Creator Profile">
+  <span class="creator-name">M. Zain Khan</span>
+  <a
+    class="linkedin-link"
+    href="https://www.linkedin.com/in/m-zainkhan/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="M. Zain Khan LinkedIn Profile"
+  >
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8 9.76 8.48 9.25 8.48 8.61C8.47 7.96 8 7.46 7.25 7.46C6.5 7.46 6 7.96 6 8.61C6 9.25 6.48 9.76 7.22 9.76H7.23ZM18 17.34V13.58C18 11.57 16.93 10.63 15.5 10.63C14.35 10.63 13.84 11.26 13.55 11.71V10.67H11.34C11.37 11.15 11.34 17.34 11.34 17.34H13.55V13.62C13.55 13.42 13.56 13.22 13.62 13.08C13.78 12.68 14.15 12.27 14.77 12.27C15.57 12.27 15.89 12.88 15.89 13.77V17.34H18Z" />
+    </svg>
+    <span>LinkedIn</span>
+  </a>
+</div>
       <div class="cta-row">
         <button type="button" class="btn-primary-demo" id="btnStartHero">&#9654; Start Live Demo</button>
         <button type="button" class="btn-secondary-demo" id="btnOpenKitchenHero">&#128203; View Kitchen POS</button>
@@ -948,11 +999,15 @@
     <span>Built by <strong>M. Zain Khan</strong></span>
   </footer>
 
-  <script>
+<script>
     document.addEventListener("DOMContentLoaded", function () {
+      var rawApiBase = (typeof window.API_BASE === "string") ? window.API_BASE : "";
+      var API_BASE = rawApiBase.replace(/\/+$/, "");
+
       var brandName = "WhatsApp Auto Ordering System";
       var brandArea = "Hyderabad, Pakistan";
       var isDemoStarted = false;
+      var isSending = false;
       var sessionId = localStorage.getItem("woa_session_id");
       if (!sessionId) {
         sessionId = "cust_" + Math.random().toString(36).substring(2, 10);
@@ -992,6 +1047,21 @@
         return html;
       }
 
+      function resolveImageUrl(imageUrl) {
+        if (!imageUrl) return null;
+        var base = API_BASE || "http://127.0.0.1:8000";
+        var fullUrl = imageUrl;
+        if (
+          imageUrl.indexOf("http://") !== 0 &&
+          imageUrl.indexOf("https://") !== 0 &&
+          imageUrl.indexOf("data:") !== 0
+        ) {
+          fullUrl = base + (imageUrl.charAt(0) === "/" ? "" : "/") + imageUrl;
+        }
+        if (fullUrl.indexOf("data:") === 0) return fullUrl;
+        return fullUrl + (fullUrl.indexOf("?") !== -1 ? "&" : "?") + "v=" + Date.now();
+      }
+
       function appendMessage(text, sender, imageUrl, isHtml) {
         var div = document.createElement("div");
         div.className = "msg " + sender;
@@ -999,15 +1069,27 @@
         var ticks = sender === "user" ? '<span class="ticks">&#10003;&#10003;</span>' : "";
         div.innerHTML = content + '<div class="meta">' + getTime() + ticks + "</div>";
 
-        if (imageUrl) {
+        var freshUrl = resolveImageUrl(imageUrl);
+        if (freshUrl) {
           var img = document.createElement("img");
-          var freshUrl = imageUrl + (imageUrl.indexOf("?") !== -1 ? "&" : "?") + "v=" + Date.now();
           img.src = freshUrl;
           img.alt = "Restaurant Menu";
           img.className = "menu-img";
           img.addEventListener("click", function () {
             lightboxImg.src = freshUrl;
             imgLightbox.classList.add("open");
+          });
+          img.addEventListener("error", function () {
+            if (img.parentNode) img.remove();
+            var fallback = document.createElement("div");
+            fallback.style.marginTop = "6px";
+            fallback.style.fontSize = "12px";
+            fallback.style.color = "#fca5a5";
+            fallback.innerHTML =
+              'Menu image load nahi hui. <a href="' +
+              escapeHtml(freshUrl) +
+              '" target="_blank" rel="noopener noreferrer">Open Menu Image</a>';
+            div.insertBefore(fallback, div.querySelector(".meta"));
           });
           div.insertBefore(img, div.querySelector(".meta"));
         }
@@ -1043,7 +1125,8 @@
 
       async function loadBrandConfig() {
         try {
-          var res = await fetch("/api/config");
+          var base = API_BASE || "http://127.0.0.1:8000";
+          var res = await fetch(base + "/api/config");
           if (res.ok) {
             var cfg = await res.json();
             brandName = cfg.brand_name || brandName;
@@ -1060,16 +1143,19 @@
       async function sendMessage(customText) {
         if (!isDemoStarted) startDemo(null);
         var msg = (customText !== undefined && customText !== null) ? customText : msgInput.value.trim();
-        if (!msg) return;
+        if (!msg || isSending) return;
+        isSending = true;
         appendMessage(msg, "user", null, false);
         if (customText === undefined || customText === null) msgInput.value = "";
         statusText.innerText = "typing...";
         try {
-          var res = await fetch("/api/chat", {
+          var base = API_BASE || "http://127.0.0.1:8000";
+          var res = await fetch(base + "/api/chat", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ session_id: sessionId, message: msg })
           });
+          if (!res.ok) throw new Error("HTTP " + res.status);
           var data = await res.json();
           statusText.innerText = "Online \u2022 " + brandArea;
           appendMessage(data.reply, "bot", data.image_url, false);
@@ -1077,6 +1163,8 @@
         } catch (e) {
           statusText.innerText = "Online \u2022 " + brandArea;
           appendMessage("Server connection error.", "bot", null, false);
+        } finally {
+          isSending = false;
         }
       }
 
@@ -1117,17 +1205,20 @@
               '<span class="ticks">&#10003;&#10003;</span></div>';
 
             try {
-              var res = await fetch("/api/chat", {
+              var base = API_BASE || "http://127.0.0.1:8000";
+              var res = await fetch(base + "/api/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ session_id: sessionId, message: pinMsg })
               });
+              if (!res.ok) throw new Error("HTTP " + res.status);
               var data = await res.json();
               statusText.innerText = "Online \u2022 " + brandArea;
               appendMessage(data.reply, "bot", data.image_url, false);
               if (data.order_placed) fetchOrders();
             } catch (e) {
               statusText.innerText = "Online \u2022 " + brandArea;
+              appendMessage("Server connection error.", "bot", null, false);
             }
           },
           function () {
@@ -1140,17 +1231,23 @@
       }
 
       window.changeOrderStatus = async function (orderId, newStatus) {
-        await fetch("/api/orders/status", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ order_id: orderId, status: newStatus })
-        });
-        fetchOrders();
+        try {
+          var base = API_BASE || "http://127.0.0.1:8000";
+          var res = await fetch(base + "/api/orders/status", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ order_id: orderId, status: newStatus })
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          fetchOrders();
+        } catch (e) {}
       };
 
       async function fetchOrders() {
         try {
-          var res = await fetch("/api/orders");
+          var base = API_BASE || "http://127.0.0.1:8000";
+          var res = await fetch(base + "/api/orders");
+          if (!res.ok) throw new Error("HTTP " + res.status);
           var orders = await res.json();
           document.getElementById("orderCount").innerText = orders.length;
           var list = document.getElementById("ordersList");
@@ -1214,7 +1311,8 @@
 
       async function resetChat() {
         try {
-          await fetch("/api/reset", {
+          var base = API_BASE || "http://127.0.0.1:8000";
+          await fetch(base + "/api/reset", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ session_id: sessionId, message: "" })

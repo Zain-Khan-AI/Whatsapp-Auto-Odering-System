@@ -1,12 +1,30 @@
 import os
-from groq import Groq
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-if not GROQ_API_KEY:
-    raise RuntimeError("GROQ_API_KEY environment variable is missing")
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except Exception:
+    pass
 
-client = Groq(api_key=GROQ_API_KEY)
+
+def _get_groq_api_key() -> str:
+    key = os.getenv("GROQ_API_KEY", "").strip()
+    if key:
+        return key
+    try:
+        import streamlit as st
+        if "GROQ_API_KEY" in st.secrets:
+            key = str(st.secrets["GROQ_API_KEY"]).strip()
+            if key:
+                os.environ["GROQ_API_KEY"] = key
+                return key
+    except Exception:
+        pass
+    return ""
+
+
 # --- API & SECURITY ---
+GROQ_API_KEY = _get_groq_api_key()
 MODEL_NAME = "openai/gpt-oss-120b"
 
 # --- WHITE-LABEL SAAS & RESTAURANT BRANDING ---
@@ -14,8 +32,17 @@ SAAS_PRODUCT_NAME = "WhatsApp Auto Ordering System"
 RESTAURANT_NAME = "WhatsApp Auto Ordering System"  # Client restaurant ka naam yahan likhein
 RESTAURANT_AREA = "Hyderabad, Pakistan"
 ALLOWED_CITY = "hyderabad"
-OUT_OF_CITY_KEYWORDS = ["karachi", "lahore", "islamabad", "jamshoro", "kotri", "tandojam", "mirpurkhas", "sukkur", "multan"]
-
+OUT_OF_CITY_KEYWORDS = [
+    "karachi",
+    "lahore",
+    "islamabad",
+    "jamshoro",
+    "kotri",
+    "tandojam",
+    "mirpurkhas",
+    "sukkur",
+    "multan",
+]
 
 # --- BUSINESS RULES ---
 DELIVERY_CHARGE = 150
@@ -97,7 +124,7 @@ MENU_PRICES = {
     "Water (Large)": 150,
     "Naan": 40,
     "Chapati": 30,
-    "Chai": 100
+    "Chai": 100,
 }
 
 VALID_ITEMS_LIST = list(MENU_PRICES.keys())
