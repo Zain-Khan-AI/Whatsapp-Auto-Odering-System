@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from groq import Groq
+from PIL import Image, ImageOps
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -27,6 +28,22 @@ def find_logo_path() -> Path | None:
     return None
 
 
+def build_favicon_image(path: Path | None) -> Image.Image | str:
+    if not path:
+        return "💬"
+    try:
+        img = Image.open(path).convert("RGBA")
+        # Outer ring/margin crop so the center icon fills the browser tab better
+        w, h = img.size
+        pad_x = int(w * 0.14)
+        pad_y = int(h * 0.14)
+        cropped = img.crop((pad_x, pad_y, w - pad_x, h - pad_y))
+        square = ImageOps.fit(cropped, (128, 128), method=Image.Resampling.LANCZOS)
+        return square
+    except Exception:
+        return str(path)
+
+
 def image_mime_type(path: Path) -> str:
     ext = path.suffix.lower()
     if ext in {".jpg", ".jpeg"}:
@@ -40,7 +57,7 @@ LOGO_PATH = find_logo_path()
 
 st.set_page_config(
     page_title="WhatsApp Auto Ordering System",
-    page_icon=str(LOGO_PATH) if LOGO_PATH else "💬",
+    page_icon=build_favicon_image(LOGO_PATH),
     layout="wide",
 )
 
@@ -65,41 +82,47 @@ if groq_key and not os.getenv("GROQ_API_KEY"):
 import config  # noqa: E402,F401
 import database  # noqa: E402,F401
 
-# Hide Streamlit chrome while keeping our custom top-left brand badge visible
 st.markdown(
     """
     <style>
       header, footer, #MainMenu { visibility: hidden; }
-      .block-container { padding: 0 !important; max-width: 100% !important; }
-      .wa-top-brand {
-        position: fixed;
-        top: 10px;
-        left: 14px;
-        z-index: 999999;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        background: rgba(17, 27, 33, 0.94);
-        border: 1px solid rgba(134, 150, 160, 0.28);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-        backdrop-filter: blur(8px);
-        pointer-events: none;
+      .block-container {
+        padding: 0 12px 12px 12px !important;
+        max-width: 100% !important;
       }
-      .wa-top-brand img {
-        width: 22px;
-        height: 22px;
-        border-radius: 50%;
+      .site-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 52px;
+        padding: 0 18px;
+        margin: 8px 0 8px 0;
+        border-radius: 10px;
+        background: #111b21;
+        border: 1px solid rgba(134, 150, 160, 0.22);
+      }
+      .site-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .site-brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
         object-fit: cover;
         display: block;
       }
-      .wa-top-brand span {
+      .site-brand-title {
         color: #e9edef;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 600;
-        line-height: 1;
-        white-space: nowrap;
+        letter-spacing: 0.2px;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .site-brand-tag {
+        color: #8696a0;
+        font-size: 12px;
         font-family: system-ui, -apple-system, sans-serif;
       }
     </style>
@@ -112,13 +135,16 @@ if LOGO_PATH:
     logo_mime = image_mime_type(LOGO_PATH)
     logo_html = f'<img src="data:{logo_mime};base64,{logo_b64}" alt="Logo" />'
 else:
-    logo_html = "<span>💬</span>"
+    logo_html = '<span style="font-size:20px;">💬</span>'
 
 st.markdown(
     f"""
-    <div class="wa-top-brand">
-      {logo_html}
-      <span>WhatsApp Auto Ordering System</span>
+    <div class="site-topbar">
+      <div class="site-brand">
+        {logo_html}
+        <span class="site-brand-title">WhatsApp Auto Ordering System</span>
+      </div>
+      <span class="site-brand-tag">Live Ordering Dashboard</span>
     </div>
     """,
     unsafe_allow_html=True,
@@ -156,4 +182,4 @@ if "last_reply" not in st.session_state:
     st.session_state.last_reply = ""
 
 ui_html = load_ui_html()
-components.html(ui_html, height=920, scrolling=False)
+components.html(ui_html, height=880, scrolling=False)
