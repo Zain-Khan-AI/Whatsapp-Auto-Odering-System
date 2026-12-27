@@ -83,7 +83,8 @@ import database  # noqa: E402,F401
 st.markdown(
     """
     <style>
-      header, footer, #MainMenu, [data-testid="stHeader"], [data-testid="stToolbar"] {
+      header, footer, #MainMenu, [data-testid="stHeader"], [data-testid="stToolbar"],
+      [data-testid="stDecoration"], [data-testid="stStatusWidget"] {
         display: none !important;
       }
       .stApp,
@@ -91,13 +92,22 @@ st.markdown(
       [data-testid="stMain"],
       [data-testid="stVerticalBlock"],
       [data-testid="stMarkdownContainer"],
+      [data-testid="stIFrame"],
       .element-container {
         background: transparent !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .block-container {
         padding: 0 !important;
         margin: 0 !important;
         max-width: 100% !important;
+      }
+      iframe {
+        display: block !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .brand-strip {
         position: relative;
@@ -105,7 +115,7 @@ st.markdown(
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 14px 28px -56px 28px;
+        padding: 14px 28px 0 28px;
         margin-bottom: -66px;
         background: transparent !important;
       }
@@ -127,7 +137,6 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
 if LOGO_PATH:
     logo_b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
     logo_mime = image_mime_type(LOGO_PATH)
@@ -177,4 +186,4 @@ if "last_reply" not in st.session_state:
     st.session_state.last_reply = ""
 
 ui_html = load_ui_html()
-components.html(ui_html, height=880, scrolling=False)
+components.html(ui_html, height=960, scrolling=False)
