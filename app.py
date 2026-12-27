@@ -90,34 +90,39 @@ st.markdown(
       .stApp,
       [data-testid="stAppViewContainer"],
       [data-testid="stMain"],
-      [data-testid="stVerticalBlock"],
-      [data-testid="stMarkdownContainer"],
-      [data-testid="stIFrame"],
-      .element-container {
-        background: transparent !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
       .block-container {
+        background: #061411 !important;
         padding: 0 !important;
         margin: 0 !important;
         max-width: 100% !important;
+      }
+      [data-testid="stVerticalBlock"],
+      [data-testid="stVerticalBlockBorderWrapper"],
+      [data-testid="stMarkdownContainer"],
+      [data-testid="stIFrame"],
+      .element-container {
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
       }
       iframe {
         display: block !important;
         border: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
       }
       .brand-strip {
-        position: relative;
-        z-index: 20;
+        position: fixed;
+        top: 14px;
+        left: 28px;
+        z-index: 99999;
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 14px 28px 0 28px;
-        margin-bottom: -66px;
         background: transparent !important;
+        pointer-events: none;
       }
       .brand-strip img {
         width: 38px;
@@ -137,6 +142,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
 if LOGO_PATH:
     logo_b64 = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
     logo_mime = image_mime_type(LOGO_PATH)
