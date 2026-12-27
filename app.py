@@ -33,13 +33,11 @@ def build_favicon_image(path: Path | None) -> Image.Image | str:
         return "💬"
     try:
         img = Image.open(path).convert("RGBA")
-        # Outer ring/margin crop so the center icon fills the browser tab better
         w, h = img.size
-        pad_x = int(w * 0.14)
-        pad_y = int(h * 0.14)
+        pad_x = int(w * 0.18)
+        pad_y = int(h * 0.18)
         cropped = img.crop((pad_x, pad_y, w - pad_x, h - pad_y))
-        square = ImageOps.fit(cropped, (128, 128), method=Image.Resampling.LANCZOS)
-        return square
+        return ImageOps.fit(cropped, (128, 128), method=Image.Resampling.LANCZOS)
     except Exception:
         return str(path)
 
@@ -87,42 +85,28 @@ st.markdown(
     <style>
       header, footer, #MainMenu { visibility: hidden; }
       .block-container {
-        padding: 0 12px 12px 12px !important;
+        padding: 0 !important;
         max-width: 100% !important;
       }
-      .site-topbar {
+      .brand-strip {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        height: 52px;
-        padding: 0 18px;
-        margin: 8px 0 8px 0;
-        border-radius: 10px;
-        background: #111b21;
-        border: 1px solid rgba(134, 150, 160, 0.22);
+        gap: 10px;
+        padding: 14px 28px 10px 28px;
+        background: transparent;
       }
-      .site-brand {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-      }
-      .site-brand img {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
+      .brand-strip img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
         object-fit: cover;
         display: block;
       }
-      .site-brand-title {
+      .brand-strip span {
         color: #e9edef;
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 13px;
+        font-weight: 500;
         letter-spacing: 0.2px;
-        font-family: system-ui, -apple-system, sans-serif;
-      }
-      .site-brand-tag {
-        color: #8696a0;
-        font-size: 12px;
         font-family: system-ui, -apple-system, sans-serif;
       }
     </style>
@@ -135,16 +119,13 @@ if LOGO_PATH:
     logo_mime = image_mime_type(LOGO_PATH)
     logo_html = f'<img src="data:{logo_mime};base64,{logo_b64}" alt="Logo" />'
 else:
-    logo_html = '<span style="font-size:20px;">💬</span>'
+    logo_html = '<span style="font-size:28px;">💬</span>'
 
 st.markdown(
     f"""
-    <div class="site-topbar">
-      <div class="site-brand">
-        {logo_html}
-        <span class="site-brand-title">WhatsApp Auto Ordering System</span>
-      </div>
-      <span class="site-brand-tag">Live Ordering Dashboard</span>
+    <div class="brand-strip">
+      {logo_html}
+      <span>WhatsApp Auto Ordering System</span>
     </div>
     """,
     unsafe_allow_html=True,
