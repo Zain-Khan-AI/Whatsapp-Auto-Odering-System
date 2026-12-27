@@ -114,16 +114,16 @@ st.markdown(
         width: 100% !important;
       }
       .brand-strip {
-        position: fixed;
+        position: absolute;
         top: 14px;
         left: 28px;
-        z-index: 99999;
+        z-index: 20;
         display: flex;
         align-items: center;
         gap: 10px;
         background: transparent !important;
         pointer-events: none;
-      }
+      }  
       .brand-strip img {
         width: 38px;
         height: 38px;
