@@ -83,17 +83,31 @@ import database  # noqa: E402,F401
 st.markdown(
     """
     <style>
-      header, footer, #MainMenu { visibility: hidden; }
+      header, footer, #MainMenu, [data-testid="stHeader"], [data-testid="stToolbar"] {
+        display: none !important;
+      }
+      .stApp,
+      [data-testid="stAppViewContainer"],
+      [data-testid="stMain"],
+      [data-testid="stVerticalBlock"],
+      [data-testid="stMarkdownContainer"],
+      .element-container {
+        background: transparent !important;
+      }
       .block-container {
         padding: 0 !important;
+        margin: 0 !important;
         max-width: 100% !important;
       }
       .brand-strip {
+        position: relative;
+        z-index: 20;
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 14px 28px 10px 28px;
-        background: transparent;
+        padding: 14px 28px -56px 28px;
+        margin-bottom: -66px;
+        background: transparent !important;
       }
       .brand-strip img {
         width: 38px;
