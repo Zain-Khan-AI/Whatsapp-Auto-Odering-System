@@ -29,7 +29,7 @@ MODEL_NAME = "openai/gpt-oss-120b"
 
 # --- WHITE-LABEL SAAS & RESTAURANT BRANDING ---
 SAAS_PRODUCT_NAME = "WhatsApp Auto Ordering System"
-RESTAURANT_NAME = "WhatsApp Auto Ordering System"  # Client restaurant ka naam yahan likhein
+RESTAURANT_NAME = "Brohi Balochistan Bar B.Q & Restaurant"
 RESTAURANT_AREA = "Hyderabad, Pakistan"
 ALLOWED_CITY = "hyderabad"
 OUT_OF_CITY_KEYWORDS = [
@@ -48,8 +48,8 @@ OUT_OF_CITY_KEYWORDS = [
 DELIVERY_CHARGE = 150
 MIN_ORDER_SUBTOTAL = 500
 ESTIMATED_DELIVERY_TIME = "40 - 45 mins"
-OPEN_HOUR = 12   # 12:00 PM
-CLOSE_HOUR = 2   # 2:00 AM (Next Day)
+OPEN_HOUR = 6   # 12:00 PM
+CLOSE_HOUR = 3   # 2:00 AM (Next Day)
 ADDRESS_EDIT_WINDOW_SECONDS = 300  # 5 Minutes
 
 # --- COMPLETE MENU & PRICING ---
